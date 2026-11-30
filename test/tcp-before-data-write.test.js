@@ -63,3 +63,31 @@ test('tcp beforeDataWrite', function testTcpBeforeDataWrite (t, done) {
     }
   }
 })
+
+test('tcp drops writes when maxBufferSize is reached', function testTcpMaxBufferSize (t, done) {
+  t.plan(1)
+
+  const server = net.createServer(() => {})
+  server.listen(0, '127.0.0.1', () => {
+    const { address, port } = server.address()
+    const tcpConnection = TcpConnection({
+      address,
+      port,
+      maxBufferSize: 1
+    })
+
+    tcpConnection.on('drop', (count) => {
+      t.assert.equal(count, 1)
+      tcpConnection.destroy()
+      server.close(() => {
+        done()
+        setImmediate(() => process.exit(0))
+      })
+    })
+    tcpConnection.on('error', () => {})
+
+    tcpConnection.write(Buffer.alloc(5 * 1024 * 1024, 'a'), 'utf8', () => {
+      tcpConnection.write('dropped log\n')
+    })
+  })
+})

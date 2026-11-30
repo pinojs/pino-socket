@@ -51,6 +51,7 @@ pino(transport)
 | `recoveryQueueMaxSize`                | The maximum size of items added to the queue. When reached, oldest items "First In" will be evicted to stay below this size. Default: `1024`.                                                                                                    |
 | `recoveryQueueSizeCalculation`        | Function used to calculate the size of stored items. The item is passed as the first argument and contains a `data` (Buffer) and `encoding` (String) attribute. Default: `(item) => item.data.length + item.encoding.length`.                    |
 | `onBeforeDataWrite`                   | Function used to manipulate TCP data before being written to the socket. Operations preformed here must be synchronous. Format: `(data) => Buffer`. Default: `null`                                                                              |
+| `maxBufferSize`                       | Maximum TCP socket write buffer size in bytes. When `socket.writableLength` reaches this threshold, incoming log chunks are dropped and a `drop` event is emitted with the cumulative dropped count. Default: `Infinity`.                           |
 
 ### Events
 
@@ -61,6 +62,7 @@ pino(transport)
 | `socketClose`      | `(error: Error&#124;null) => void`      | Emitted after the TCP socket is closed. The argument `error` is defined if the socket was closed due to a transmission error.                                            |
 | `close`            | `(hadError: Boolean) => void`           | Emitted after the TCP or UDP socket is closed and won't reconnect. The argument `hadError` is a boolean which says if the socket was closed due to a transmission error. |
 | `reconnectFailure` | `(error: Error&#124;undefined) => void` | Emitted when the maximum number of backoffs (i.e., reconnect tries) is reached on a TCP connection.                                                                      |
+| `drop`             | `(count: number) => void`               | Emitted when a TCP log chunk is dropped because `socket.writableLength` reached `maxBufferSize`. The argument is the cumulative number of dropped chunks.                            |
 
 **IMPORTANT:** In version prior to 6.0, an `error` event was emitted on the writable stream when an error occurs on the TCP or UDP socket.
 In other words, it was not possible to write data to the writable stream after an error occurs on the TCP or UDP socket.
