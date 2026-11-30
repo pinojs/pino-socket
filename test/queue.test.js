@@ -92,3 +92,17 @@ test('#enqueue an item that exceeds max size', function (t, done) {
   t.assert.equal(q.size(), 0)
   t.assert.equal(q.dequeue(), undefined)
 })
+
+test('#dequeue updates calculated size', function (t) {
+  const q = new Queue({
+    maxSize: 10
+  })
+  q.enqueue('abcdef')
+  t.assert.equal(q.dequeue(), 'abcdef')
+  t.assert.equal(q.calculatedSize, 0)
+
+  for (let i = 0; i < 10; i += 1) {
+    q.enqueue('g')
+  }
+  t.assert.equal(q.size(), 10)
+})
