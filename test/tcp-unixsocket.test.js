@@ -34,7 +34,7 @@ function unixSocketTest (done, socketOptions, cb) {
       logit.unref()
       const psock = spawn(
         'node',
-        [path.join(__dirname, '/../psock.js'), '-u', unixSocketPath, '-m', 'tcp']
+        [path.join(__dirname, '/../psock.js'), '-u', unixSocketPath]
       )
       psock.unref()
       logit.stdout.on('data', (data) => psock.stdin.write(data))

@@ -35,7 +35,7 @@ pino(transport)
 |---------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `address`                             | The host address to connect to. Default: `127.0.0.1`.                                                                                                                                                                                            |
 | `port`                                | The host port to connect to. Default: `514`.                                                                                                                                                                                                     |
-| `unixsocket`                          | The unix socket path for the destination. Default: `&#8203;`.                                                                                                                                                                                    |
+| `unixsocket`                          | The unix socket path for the destination. When set, `tcp` mode is used. Default: `&#8203;`.                                                                                                                                                                                    |
 | `mode`                                | Either `tcp` or `udp`. Default: `udp`.                                                                                                                                                                                                           |
 | `secure`                              | Enable secure (TLS) connection. Default: false.                                                                                                                                                                                                  |
 | `noverify`                            | Allow connection to server with self-signed certificates. Default: false.                                                                                                                                                                        |
@@ -101,7 +101,7 @@ $ node foo | pino-socket -u /tmp/unix.sock
 ### CLI Options
 
 + `--settings` (`-s`): read settings from a JSON file (switches take precedence).
-+ `--unixsocket` (`-u`): the unix socket path for the destination. Default: `&#8203;`.
++ `--unixsocket` (`-u`): the unix socket path for the destination. When set, `tcp` mode is used. Default: `&#8203;`.
 + `--address` (`-a`): the address for the destination socket. Default: `127.0.0.1`.
 + `--port` (`-p`): the port for the destination socket. Default: `514`.
 + `--mode` (`-m`): either `tcp` or `udp`. Default: `udp`.

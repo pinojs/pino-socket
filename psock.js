@@ -75,6 +75,8 @@ function cli () {
     }
   }
 
+  options = transport.normalizeOptions(options)
+
   let connection
   if (options.mode === 'tcp') {
     connection = tcpConnectionFactory(options)
